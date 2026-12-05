@@ -1,0 +1,79 @@
+:root {
+  --bg: #ffffff;
+  --alt: #f2f5f9;
+  --text: #1d2733;
+  --muted: #526071;
+  --accent: #0f6e6a;
+  --border: #dbe2ea;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 4rem; }
+body { font-family: "Segoe UI", system-ui, Arial, sans-serif; color: var(--text); background: var(--bg); line-height: 1.6; }
+a { color: var(--accent); }
+.container { width: min(1100px, 100% - 2rem); margin-inline: auto; }
+
+/* Navigation (Flexbox) */
+.site-header { position: sticky; top: 0; z-index: 10; background: var(--bg); border-bottom: 1px solid var(--border); }
+.nav { display: flex; align-items: center; justify-content: space-between; min-height: 4rem; flex-wrap: wrap; }
+.logo { font-weight: 700; font-size: 1.2rem; text-decoration: none; }
+.nav-links { display: flex; gap: 1.5rem; list-style: none; }
+.nav-links a { color: var(--text); text-decoration: none; }
+.nav-links a:hover, .nav-links a:focus-visible { color: var(--accent); }
+.menu-toggle, .menu-icon { display: none; }
+
+/* Hero */
+.hero { background: var(--alt); }
+.hero-inner { display: flex; align-items: center; justify-content: space-between; gap: 2rem; min-height: 70vh; padding-block: 3rem; }
+.eyebrow { color: var(--accent); font-weight: 600; }
+h1 { font-size: clamp(2.2rem, 6vw, 3.8rem); line-height: 1.15; }
+.tagline { color: var(--muted); font-size: 1.15rem; max-width: 32rem; margin-block: 1rem 1.5rem; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.btn { display: inline-block; padding: 0.7rem 1.4rem; background: var(--accent); color: #fff; border: 2px solid var(--accent); border-radius: 6px; font: inherit; text-decoration: none; cursor: pointer; }
+.btn-outline { background: transparent; color: var(--accent); }
+.avatar { flex-shrink: 0; width: 15rem; aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: #fff; font-size: 4rem; font-weight: 700; }
+
+/* Sections */
+.section { padding-block: 4rem; }
+.alt { background: var(--alt); }
+h2 { font-size: 1.8rem; margin-bottom: 1.5rem; }
+#about p { max-width: 42rem; margin-bottom: 1rem; }
+
+/* Education timeline */
+.timeline { list-style: none; border-left: 3px solid var(--accent); padding-left: 1.5rem; display: flex; flex-direction: column; gap: 1.5rem; }
+.year { color: var(--muted); font-size: 0.9rem; }
+
+/* Skills and projects (Grid) */
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1.25rem; }
+.card { display: flex; flex-direction: column; gap: 0.75rem; padding: 1.5rem; background: var(--bg); border: 1px solid var(--border); border-radius: 10px; }
+.card a { margin-top: auto; }
+.tags { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; }
+.tags li { padding: 0.2rem 0.7rem; background: var(--alt); border-radius: 999px; font-size: 0.9rem; }
+
+/* Contact */
+.contact-grid { display: grid; grid-template-columns: 1fr 1.5fr; gap: 2rem; }
+.contact-list { list-style: none; overflow-wrap: anywhere; }
+.contact-form { display: flex; flex-direction: column; gap: 0.5rem; }
+.contact-form input, .contact-form textarea { width: 100%; padding: 0.7rem; border: 1px solid var(--border); border-radius: 6px; font: inherit; }
+.contact-form .btn { align-self: flex-start; }
+
+footer { text-align: center; padding: 1.5rem; border-top: 1px solid var(--border); color: var(--muted); }
+
+/* Tablet and mobile */
+@media (max-width: 768px) {
+  .menu-toggle { display: block; position: absolute; opacity: 0; right: 1rem; width: 2.5rem; height: 2.5rem; }
+  .menu-icon { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 5px; width: 2.5rem; height: 2.5rem; cursor: pointer; z-index: 1; }
+  .menu-icon span { width: 1.5rem; height: 2px; background: var(--text); }
+  .menu-toggle:focus-visible + .menu-icon { outline: 2px solid var(--accent); }
+  .nav-links { display: none; width: 100%; flex-direction: column; gap: 0; padding-bottom: 0.75rem; }
+  .nav-links a { display: block; padding-block: 0.5rem; }
+  .menu-toggle:checked ~ .nav-links { display: flex; }
+  .hero-inner { flex-direction: column-reverse; justify-content: center; text-align: center; }
+  .actions { justify-content: center; }
+  .avatar { width: 10rem; font-size: 2.8rem; }
+  .contact-grid { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
